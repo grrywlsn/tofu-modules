@@ -42,15 +42,6 @@ resource "bunnynet_pullzone" "this" {
 
   name = each.key
 
-  lifecycle {
-    # Bunny ignores AddHostHeader on StorageZone origins and keeps the stored
-    # value on existing zones, but the API still returns it on read, so a
-    # configured value always diffs. Ignore it for storage origins only is not
-    # possible (lifecycle is static), so ignore the attribute for all origins;
-    # callers that care can still set it explicitly (it is applied on create).
-    ignore_changes = [origin.forward_host_header]
-  }
-
   origin {
     type        = each.value.storage_zone != null ? "StorageZone" : "OriginUrl"
     url         = each.value.storage_zone != null ? null : each.value.origin_url
