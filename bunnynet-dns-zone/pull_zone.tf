@@ -48,7 +48,10 @@ resource "bunnynet_pullzone" "this" {
     # configured value always diffs. Ignore it for storage origins only is not
     # possible (lifecycle is static), so ignore the attribute for all origins;
     # callers that care can still set it explicitly (it is applied on create).
-    ignore_changes = [origin.forward_host_header]
+    # tls_support: provider >= 0.21.1 no longer enables TLSv1.0/1.1 by
+    # default, but existing zones still return them from the API, so the new
+    # default always diffs. Ignore it to keep the stored value.
+    ignore_changes = [origin.forward_host_header, tls_support]
   }
 
   origin {
