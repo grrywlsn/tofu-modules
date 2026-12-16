@@ -24,7 +24,7 @@ output "auto_renew" {
 }
 
 output "dnssec" {
-  description = "DNSSEC flag reported by the registration resource (not managed by this module)."
+  description = "DNSSEC flag on the registration resource (managed via the dnssec input)."
   value       = scaleway_domain_registration.this.dnssec
 }
 
