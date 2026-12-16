@@ -42,6 +42,12 @@ variable "storage_zones" {
     replication_regions  = optional(set(string), [])
     custom_404_file_path = optional(string)
     rewrite_404_to_200   = optional(bool, false)
+    # FTP/SFTP access to the storage zone. Defaults to false, matching
+    # provider >= 0.21.1 (Bunny deprecated FTP/SFTP on storage zones).
+    # Existing zones that still have them enabled get a one-time in-place
+    # update disabling them on the next apply.
+    ftp_enabled  = optional(bool, false)
+    sftp_enabled = optional(bool, false)
   }))
   default = {}
 
