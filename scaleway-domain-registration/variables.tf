@@ -67,6 +67,17 @@ variable "auto_renew" {
   default     = true
 }
 
+variable "dnssec" {
+  description = <<-EOT
+    Enable DNSSEC at the registrar. The DS record itself is computed-only on
+    the provider (scaleway/terraform-provider-scaleway#4623), so publish the
+    DS records at your DNS provider (e.g. Bunny) — see the bunnynet-dns-zone
+    module's dnssec outputs. Set this to match the desired registrar state.
+  EOT
+  type        = bool
+  default     = false
+}
+
 variable "project_id" {
   description = "Scaleway project ID. Defaults to the project configured on the provider."
   type        = string

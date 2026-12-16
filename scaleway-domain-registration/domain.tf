@@ -7,11 +7,11 @@ resource "scaleway_domain_registration" "this" {
   domain_names      = [var.domain_name]
   duration_in_years = var.duration_in_years
   auto_renew        = var.auto_renew
-  # Provider cannot set a custom DS record (ds_record is computed-only), so
-  # registrar DNSSEC with external DNS must be configured outside Terraform
-  # (e.g. console/API). Ignore dnssec below so applies do not flip it.
-  # Revisit if the provider gains writable DS / DNSSEC support.
-  dnssec = false
+  # dnssec is a writable bool on the provider. ds_record stays computed-only
+  # (upstream issue scaleway/terraform-provider-scaleway#4623), so the DS
+  # records themselves must be published at the DNS provider (e.g. Bunny),
+  # but the registrar flag is now managed by the module instead of ignored.
+  dnssec = var.dnssec
 
   project_id = var.project_id
 
@@ -42,14 +42,15 @@ resource "scaleway_domain_registration" "this" {
     }
   }
 
-  # - Registrant changes need a Scaleway domain trade (TradeDomain).
-  # - dnssec is ignored because custom DS cannot be set via the provider yet.
-  #   Sync contacts with refresh-only if needed.
+  # Registrant changes need a Scaleway domain trade (TradeDomain), which the
+  # provider does not support as of 2.95.0 — without this ignore, a contact
+  # change would fail the apply or drift forever. Keep owner_contact and
+  # owner_contact_id ignored; change them via the Scaleway console/API and
+  # then refresh the state.
   lifecycle {
     ignore_changes = [
       owner_contact,
       owner_contact_id,
-      dnssec,
     ]
   }
 }
