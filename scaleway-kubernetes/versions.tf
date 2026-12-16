@@ -2,7 +2,7 @@ terraform {
   required_providers {
     flux = {
       source  = "fluxcd/flux"
-      version = "1.10.1"
+      version = "1.10.2"
     }
     github = {
       source  = "integrations/github"
@@ -18,7 +18,7 @@ terraform {
     }
     scaleway = {
       source  = "scaleway/scaleway"
-      version = "2.94.1"
+      version = "2.95.0"
     }
     tls = {
       source  = "hashicorp/tls"
