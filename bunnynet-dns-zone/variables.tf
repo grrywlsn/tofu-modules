@@ -98,8 +98,12 @@ variable "pullzone_records" {
     # explicitly when Bunny already stored a different value for an existing
     # pull zone (it keeps the stored value for storage origins, and the provider
     # fails the apply with "inconsistent result" on a mismatch).
-    forward_host_header   = optional(bool)
-    verify_ssl            = optional(bool, true)
+    forward_host_header = optional(bool)
+    verify_ssl          = optional(bool, true)
+    # TLS versions to enable on the pull zone. Defaults to [] which matches
+    # provider >= 0.21.1 (TLSv1.0/1.1 dropped). Set e.g. ["TLSv1.0"] to
+    # re-enable a legacy version.
+    tls_support           = optional(list(string), [])
     originshield_enabled  = optional(bool, false)
     originshield_zone     = optional(string)
     cache_expiration_time = optional(number, 31919000)

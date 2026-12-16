@@ -48,10 +48,7 @@ resource "bunnynet_pullzone" "this" {
     # configured value always diffs. Ignore it for storage origins only is not
     # possible (lifecycle is static), so ignore the attribute for all origins;
     # callers that care can still set it explicitly (it is applied on create).
-    # tls_support: provider >= 0.21.1 no longer enables TLSv1.0/1.1 by
-    # default, but existing zones still return them from the API, so the new
-    # default always diffs. Ignore it to keep the stored value.
-    ignore_changes = [origin.forward_host_header, tls_support]
+    ignore_changes = [origin.forward_host_header]
   }
 
   origin {
@@ -72,6 +69,11 @@ resource "bunnynet_pullzone" "this" {
 
   originshield_enabled = each.value.originshield_enabled
   originshield_zone    = each.value.originshield_enabled ? each.value.originshield_zone : null
+
+  # Default [] matches provider >= 0.21.1: TLSv1.0/1.1 are no longer enabled
+  # (Bunny always serves TLSv1.2/1.3). Existing zones created with the old
+  # default get a one-time in-place update dropping the legacy versions.
+  tls_support = each.value.tls_support
 
   cache_errors                  = each.value.cache_errors
   cache_enabled                 = each.value.smart_cache
