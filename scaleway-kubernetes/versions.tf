@@ -18,7 +18,7 @@ terraform {
     }
     scaleway = {
       source  = "scaleway/scaleway"
-      version = "2.96.0"
+      version = "2.97.0"
     }
     tls = {
       source  = "hashicorp/tls"
