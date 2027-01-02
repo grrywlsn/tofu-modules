@@ -3,6 +3,19 @@ variable "email_domain_name" {
   type        = string
 }
 
+variable "create_mnq_namespaces" {
+  description = <<-EOT
+    Whether to activate (create) the MNQ SNS and SQS namespaces for the
+    provider project and region. These activations are project-level
+    singletons: only one can exist per project/region. Set to false when
+    another stack in the same project has already activated them — the
+    module will then look up the existing activations via data sources
+    instead of trying to create them again (which fails with 409 Conflict).
+  EOT
+  type        = bool
+  default     = true
+}
+
 variable "webhook_event_types" {
   description = <<-EOT
     Transactional Email event types to publish for this domain. Empty creates
